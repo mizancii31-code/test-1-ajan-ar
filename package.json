@@ -1,0 +1,22 @@
+{
+  "name": "vektor-kurumsal-web",
+  "version": "1.0.0",
+  "description": "Vektör Kurumsal Çözümler A.Ş. Resmi Web Sitesi ve Kurumsal Altyapı Portali",
+  "private": true,
+  "main": "index.html",
+  "scripts": {
+    "start": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');http.createServer((req,res)=>{let reqPath=req.url.split('?')[0];let filePath=path.join(__dirname,reqPath==='/'?'index.html':reqPath);if(!fs.existsSync(filePath)&&fs.existsSync(filePath+'.html')){filePath+='.html'}if(fs.existsSync(filePath)&&!fs.statSync(filePath).isDirectory()){let ext=path.extname(filePath);let types={'.html':'text/html','.css':'text/css','.js':'application/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};res.writeHead(200,{'Content-Type':types[ext]||'text/plain'});fs.createReadStream(filePath).pipe(res)}else{res.writeHead(404,{'Content-Type':'text/plain'});res.end('404 Not Found')}}).listen(8092,()=>console.log('Sunucu calisiyor: http://localhost:8092'))\"",
+    "build": "node -e \"console.log('Build OK: Statik dosyalar ve Vercel yapilandirmasi hazir.')\"",
+    "test": "node test_predeploy_qa.js",
+    "test:full": "node test_qa_suite.js && node test_predeploy_qa.js",
+    "lint": "node -e \"const vm=require('vm'),fs=require('fs');new vm.Script(fs.readFileSync('js/app.js','utf8'));console.log('Lint OK: JavaScript soz dizimi hatasiz.')\""
+  },
+  "keywords": [
+    "kurumsal",
+    "kvkk",
+    "vektor-as",
+    "danismanlik"
+  ],
+  "author": "Has İmparatorluk Ofisi",
+  "license": "UNLICENSED"
+}

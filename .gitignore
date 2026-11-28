@@ -1,0 +1,29 @@
+# Git & Dağıtım İhmal Kuralları (Vektör Kurumsal A.Ş.)
+# Gizlilik ve Ortam Değişkenleri
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Bağımlılıklar ve Geçici Dosyalar
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Vercel ve Dağıtım Çıktıları
+.vercel/
+.output/
+dist/
+build/
+
+# Sistem ve Editör Dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
